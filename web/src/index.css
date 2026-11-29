@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: 125 211 252;
+  --panel-alpha: 0.88;
+  --blur: 14px;
+  --cell: 66px;
+  --rc: 161 161 170;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  font-family: Bahnschrift, 'Segoe UI', system-ui, sans-serif;
+  color: #e4e4e7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@layer components {
+  /* Notched corners: the one signature shape of this UI. */
+  .chamfer {
+    clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  }
+  .chamfer-lg {
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  }
+
+  .panel {
+    background: rgb(9 9 11 / var(--panel-alpha));
+    backdrop-filter: blur(var(--blur));
+    -webkit-backdrop-filter: blur(var(--blur));
+  }
+
+  .slot {
+    background: rgb(9 9 11 / 0.9);
+    box-shadow: inset 0 0 0 1px rgb(var(--rc) / 0.35), inset 0 0 16px -8px rgb(var(--rc) / 0.85);
+    transition: box-shadow 120ms ease;
+  }
+  .slot:hover {
+    box-shadow: inset 0 0 0 1px rgb(var(--accent) / 0.95), inset 0 0 20px -6px rgb(var(--accent) / 0.7);
+  }
+  .slot-empty {
+    background: rgb(255 255 255 / 0.035);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+  .slot-over {
+    background: rgb(var(--accent) / 0.14);
+    box-shadow: inset 0 0 0 1.5px rgb(var(--accent));
+  }
+  .slot-pinned {
+    box-shadow: inset 0 0 0 1px rgb(var(--accent) / 0.85), inset 0 0 18px -8px rgb(var(--accent));
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-[12px] font-medium text-zinc-300 transition-colors;
+    background: rgb(255 255 255 / 0.05);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+  .btn:hover {
+    color: white;
+    background: rgb(var(--accent) / 0.16);
+    box-shadow: inset 0 0 0 1px rgb(var(--accent) / 0.6);
+  }
+
+  /* Buttons that float over the game world (filter tabs, settings) get a solid panel backing. */
+  .tab {
+    color: #e4e4e7;
+    background: rgb(9 9 11 / var(--panel-alpha));
+    backdrop-filter: blur(var(--blur));
+    -webkit-backdrop-filter: blur(var(--blur));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  }
+  .tab:hover {
+    color: white;
+    background: linear-gradient(rgb(var(--accent) / 0.16), rgb(var(--accent) / 0.16)), rgb(9 9 11 / var(--panel-alpha));
+    box-shadow: inset 0 0 0 1px rgb(var(--accent) / 0.6);
+  }
+  .tab-active,
+  .tab-active:hover {
+    color: white;
+    background: linear-gradient(rgb(var(--accent) / 0.3), rgb(var(--accent) / 0.3)), rgb(9 9 11 / var(--panel-alpha));
+    box-shadow: inset 0 0 0 1px rgb(var(--accent));
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
